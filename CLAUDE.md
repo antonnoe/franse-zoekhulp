@@ -4,7 +4,7 @@ Repo: franse-zoekhulp
 
 ## Wat dit is
 
-Franse Zoekhulp, "Mijn woonplan Frankrijk", voor Infofrankrijk: een woonroute in zeven stappen (plaatsverkenning, woningwensen, Zoekhulp, handmatige vergelijking, werkchecklist, aankoopvoortgang, klussen) met regioverkenning op officiële gegevens. Versie 1.0 zonder AI. De bestaande Sites-test blijft onaangeroerd.
+Franse Zoekhulp, "Mijn woonplan Frankrijk", voor Infofrankrijk: een woonroute in zeven stappen (woningwensen, plaatsverkenning, Zoekhulp, handmatige vergelijking, werkchecklist, aankoopvoortgang, klussen) met regioverkenning op officiële gegevens. Versie 1.0 zonder AI. De bestaande Sites-test blijft onaangeroerd.
 
 ## Live adres
 

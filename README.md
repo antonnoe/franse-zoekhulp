@@ -4,7 +4,7 @@ Next.js App Router + TypeScript, voorbereid op Supabase, voor Infofrankrijk. V1.
 
 ## Wat werkt
 
-- Zeven verbonden stappen: plaatsverkenning, woningwensen, Zoekhulp, handmatige vergelijking, werkchecklist, aankoopvoortgang en klussen.
+- Zeven verbonden stappen: woningwensen, plaatsverkenning, Zoekhulp, handmatige vergelijking, werkchecklist, aankoopvoortgang en klussen.
 - Franse gemeentezoeker via API Géo; geografische omgeving en lokale autoroutes via IGN.
 - Officiële INSEE-dichtheidsindeling voor 34.875 gemeenten, met bron, geografie en importdatum; handmatige vernieuwingsactie in GitHub Actions.
 - Regioverkenning op woonomgeving en geregistreerde dagelijkse voorzieningen (BPE 2025, 34.873 gemeenten), landelijk of rond een bewaarde plaats. Kandidaten gaan met hun straal en onderbouwing naar de Zoekhulp; zoekgebieden worden mee opgeslagen en geëxporteerd.
