@@ -20,10 +20,15 @@ export const candidateSchema = z.object({
   reasons: z.array(z.string()), warnings: z.array(z.string()), unknowns: z.array(z.string()),
   matches: z.array(z.string()), score: z.number(),
   amenities: z.object({ food: z.number(), bakery: z.number(), pharmacy: z.number(), gp: z.number(), shortStay: z.number(), emergency: z.number() }).nullable(),
-  hub: z.object({ place: placeSchema, distanceKm: z.number(), typesPresent: z.number() }).nullable()
+  hub: z.object({ place: placeSchema, distanceKm: z.number(), typesPresent: z.number() }).nullable(),
+  hospital: z.object({ place: placeSchema, distanceKm: z.number() }).nullable().optional(),
+  headline: z.string().optional()
 });
 export type RegionCandidate = z.infer<typeof candidateSchema>;
+export const hardFilterSchema = z.object({ id: z.enum(["hospital", "fibre"]), label: z.string(), applied: z.boolean(), excluded: z.number(), text: z.string() });
+export type HardFilter = z.infer<typeof hardFilterSchema>;
 export const regionResponseSchema = z.object({ candidates: z.array(candidateSchema), examined: z.number(), totalEligible: z.number(),
+  excluded: z.number().optional(), filters: z.array(hardFilterSchema).optional(),
   profileKey: z.string(), scopeLabel: z.string(), sourceDate: z.string(), checkedAt: z.string(),
   method: z.string(), sources: z.array(z.object({ name: z.string(), url: z.string(), updated: z.string() })) });
 export type RegionResponse = z.infer<typeof regionResponseSchema>;

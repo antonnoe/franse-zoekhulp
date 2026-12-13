@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   let body: unknown;
   try { body = JSON.parse(text); } catch { return NextResponse.json({ error: "Ongeldige invoer." }, { status: 400 }); }
   const parsed = inputSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "Kies een woonomgeving en controleer uw reistijd en straal." }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: "Kies een woonomgeving en controleer je reistijd en straal." }, { status: 400 });
   if (!Object.keys(facts.entries).length) return NextResponse.json({ error: "De officiële voorzieningengegevens zijn nog niet beschikbaar. Er worden geen kandidaten verzonnen." }, { status: 503 });
   try {
     const places = await nationalPlaces();
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ...result, profileKey: regionProfileKey(parsed.data.intake),
       scopeLabel: center ? `Binnen ${Math.max(1, parsed.data.intake.radiusKm)} km van ${center.name}` : "Voorbeelden verspreid over Europees Frankrijk",
       sourceDate: `BPE 2025: ${facts.updated}; dichtheid: ${facts.densityUpdated}`, checkedAt: new Date().toISOString(),
-      method: "Woonomgeving en nabijheid van geregistreerde boodschappenwinkels, bakker en apotheek. Afstanden tussen gemeentecentra zijn hemelsbreed. Landelijke voorbeelden zijn geografisch gespreid; dit is geen ranglijst van de beste regio’s.",
+      method: "Woonomgeving en nabijheid van geregistreerde boodschappenwinkels, bakker en apotheek. Afstanden tussen gemeentecentra zijn hemelsbreed. Een gekozen harde ziekenhuiseis laat gemeenten zonder geregistreerde ziekenhuisvoorziening binnen bereik afvallen. De voorbeelden zijn de best passende plaatsen op je keuzes; zonder gekozen plaats zijn ze bovendien geografisch gespreid (beste plaats per departement, zo ver mogelijk uit elkaar). Dit is geen ranglijst van de beste regio’s.",
       sources: [{ name: "INSEE BPE 2025", url: facts.url, updated: facts.updated }, { name: "INSEE-dichtheidsindeling", url: facts.densityUrl, updated: facts.densityUpdated }, { name: "API Géo", url: "https://geo.api.gouv.fr/decoupage-administratif/communes", updated: "Actualisatiedatum niet vermeld" }]
     });
   } catch { return NextResponse.json({ error: "Kandidaatgebieden kunnen nu niet betrouwbaar worden berekend. Probeer opnieuw." }, { status: 502 }); }

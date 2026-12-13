@@ -14,7 +14,7 @@ export async function saveCloud(plan: Plan) {
   if (authError || !data.user) throw new Error("Log eerst in via de e-maillink.");
   const payload = planSchema.parse(plan);
   const { error } = await client.from("woonplannen").upsert({ user_id: data.user.id, payload, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
-  if (error) throw new Error("Bewaren is niet gelukt. Uw dossier is nog op dit scherm beschikbaar.");
+  if (error) throw new Error("Bewaren is niet gelukt. Jouw dossier is nog op dit scherm beschikbaar.");
 }
 export async function loadCloud(): Promise<Plan | null> {
   const client = cloudClient(); if (!client) return null;

@@ -4,6 +4,7 @@ import { newPlan, planSchema, type Place } from "../lib/model";
 import { assessRegion, hubIndex, recommendRegions, type RegionFacts } from "../lib/region-engine";
 import { regionIntake, regionProfileKey, areaFromCandidate } from "../lib/region-contract";
 import { portalLinks, frenchBrief } from "../lib/portals";
+import { distanceKm } from "../lib/geography";
 import regionFixtures from "./region-portal-fixtures.json";
 const village: Place = { code: "01001", name: "Testdorp", postcode: "01000", department: "Ain", lon: 5, lat: 46, population: 800, density: 6, densityLabel: "Rural à habitat dispersé" };
 const hub: Place = { ...village, code: "01002", name: "Voorzieningenkern", lat: 46.05, density: 3 };
@@ -64,4 +65,36 @@ test("the new area handoff reproduces the independently browser-verified Tours l
   const w = newPlan().wishes, candidate = assessRegion(tours, regionIntake(w), facts, null);
   const area = areaFromCandidate(candidate, "test", "2026-10-13");
   for (const f of regionFixtures.fixtures) assert.equal(portalLinks(tours, w, area).find(l => l.id === f.id)?.url, f.url);
+});
+const clinic: Place = { ...village, code: "01010", name: "Ziekenhuisstad", lat: 46.1, density: 3 };
+const remote: Place = { ...village, code: "01020", name: "Ver weg", lat: 47.5, density: 6 };
+const hardFacts: RegionFacts = { entries: { ...facts.entries, "01010": [2, 1, 1, 2, 1, 1], "01020": [1, 1, 1, 1, 0, 0] }, periurban: {} };
+test("a hard hospital requirement drops places without a registered hospital in reach, and says so", () => {
+  const rural = { ...regionIntake(newPlan().wishes), settlement: ["rural" as const], hospitalMinutes: 30, hospitalPriority: "eis" as const, fibrePriority: "eis" as const };
+  const result = recommendRegions([village, clinic, remote], rural, hardFacts);
+  const codes = result.candidates.map(c => c.place.code);
+  assert.ok(!codes.includes("01020"), "plaats zonder ziekenhuis binnen bereik valt af"); assert.ok(codes.includes("01001"));
+  assert.equal(result.excluded, 1);
+  const hospitalFilter = result.filters.find(f => f.id === "hospital")!;
+  assert.ok(hospitalFilter.applied && hospitalFilter.excluded === 1);
+  const fibre = result.filters.find(f => f.id === "fibre")!;
+  assert.equal(fibre.applied, false); assert.ok(fibre.text.includes("Niet toetsbaar"));
+  const soft = recommendRegions([village, clinic, remote], { ...rural, hospitalPriority: "voorkeur", fibrePriority: "voorkeur" }, hardFacts);
+  assert.ok(soft.candidates.some(c => c.place.code === "01020")); assert.equal(soft.excluded, 0); assert.equal(soft.filters.length, 0);
+});
+test("national examples are the best places per department and geographically spread, not alphabetical", () => {
+  const places: Place[] = [], entries: Record<string, number[]> = {};
+  const spots = [[43, 1], [43, 5], [45, 0], [45, 4], [47, 2], [47, 6], [49, 0], [49, 4], [50, 3], [44, 3]];
+  spots.forEach(([lat, lon], i) => ["A", "B", "C"].forEach((letter, j) => {
+    const code = String(10000 + i * 10 + j).padStart(5, "0");
+    places.push({ ...village, code, name: `${letter}plaats${i}`, department: `Dep${i}`, lat: lat + j * .01, lon: lon + j * .01, density: 6 });
+    entries[code] = [1, 1, 1, 1, 0, 0];
+  }));
+  const natFacts: RegionFacts = { entries, periurban: {} };
+  const result = recommendRegions(places, { ...regionIntake(newPlan().wishes), settlement: ["rural"] }, natFacts);
+  assert.equal(result.candidates.length, 8);
+  assert.equal(new Set(result.candidates.map(c => c.place.department)).size, 8);
+  const c = result.candidates;
+  for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) assert.ok(distanceKm(c[i].place, c[j].place) > 60);
+  assert.ok(c.every(x => x.headline && x.headline.includes("Past bij je keuze")));
 });

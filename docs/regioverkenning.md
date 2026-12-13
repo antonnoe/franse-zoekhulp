@@ -16,7 +16,13 @@
 - Landelijk: INSEE-dichtheid 5, 6 of 7.
 - Rust nabij voorzieningen: landelijk én een gemeente met geregistreerde boodschappenwinkels, bakker en apotheek binnen de gekozen straal. Dit is onze transparante redactionele proxy; het bewijst geen stilte of winteropening.
 
-De afstand is hemelsbreed tussen gemeentecentra. Een kern telt pas mee als alle drie voorzieningencategorieën aantoonbaar geregistreerd zijn. De lokale zoektocht blijft binnen de gekozen straal. Landelijke voorbeelden worden gespreid over departementen en locaties; er worden maximaal acht getoond. Binnen vergelijkbare onderbouwing zijn naam en afstand ordeningscriteria, geen leefkwaliteitsoordeel. De verkenner biedt startpunten voor onderzoek, geen ranglijst van de ideale gebieden.
+De afstand is hemelsbreed tussen gemeentecentra. Een kern telt pas mee als alle drie voorzieningencategorieën aantoonbaar geregistreerd zijn. De lokale zoektocht blijft binnen de gekozen straal. Er worden maximaal acht voorbeelden getoond: de best passende plaatsen op de gekozen criteria (woonomgeving, kern met voorzieningen, geregistreerd ziekenhuis, huisarts). Zonder gekozen plaats is dat de beste plaats per departement, waarna de best scorende zo ver mogelijk uit elkaar worden gekozen (geografische spreiding). Rond een gekozen plaats volgt de volgorde score en daarna afstand tot het centrum, met een minimale onderlinge afstand. Alfabet speelt geen rol.
+
+## Harde eisen
+
+- Ziekenhuis (harde eis): een gemeente valt af als er geen geregistreerde ziekenhuisvoorziening (BPE D101 of D106) binnen reistijd × 90 km/u hemelsbreed ligt. Een route is nooit korter dan de rechte lijn, dus wie afvalt, haalt de eis aantoonbaar niet. Wie blijft, is niet bewezen: de echte reistijd blijft onbekend.
+- Glasvezel (harde eis): geen gegevens per gemeente, dus niet toetsbaar. Er valt niets op af; de tool meldt dat in beeld.
+- Bij een voorkeur (geen harde eis) vallen plaatsen niet af; ziekenhuisafstand telt dan alleen licht mee in de volgorde. De verkenner biedt startpunten voor onderzoek, geen ranglijst van de ideale gebieden.
 
 ## Gegevens
 

@@ -34,7 +34,7 @@ De tool staat voorlopig op **noindex**. Dat is geen toegangsbeveiliging: een Ver
 1. Maak of kies een Supabase-project.
 2. Open SQL Editor en voer het volledige bestand supabase/migrations/20261013_woonplannen.sql één keer uit.
 3. Voeg in Vercel twee environment variables toe: NEXT_PUBLIC_SUPABASE_URL en NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Gebruik geen service-role key in de browser of repository.
-4. Stel in Supabase Auth de Site URL en toegestane Redirect URL in op uw Vercel-/custom domein. Email-login met inloglink is vereist.
+4. Stel in Supabase Auth de Site URL en toegestane Redirect URL in op je Vercel-/custom domein. Email-login met inloglink is vereist.
 5. Redeploy in Vercel. Test aanmelden, bewaren, laden en verwijderen met twee aparte gebruikers om isolatie te controleren.
 
 Alleen de twee genoemde NEXT_PUBLIC-variabelen zijn bewust publieke projectgegevens. De database beperkt dossiers via auth.uid() en RLS. IF-abonnementen zijn een afzonderlijke, nog te bouwen koppeling.
