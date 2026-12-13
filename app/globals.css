@@ -7,3 +7,19 @@
 @media print{body{background:white;font-size:12px}.topbar,.hero,.steps,.sidebar,.step-footer,.message,.no-print,footer,.searchbar,.panel>.textlink{display:none!important}.shell,.panel{padding:0;max-width:none;border:0;box-shadow:none}.workspace{display:block}.panel{min-height:0}.section-head{margin-bottom:12px}.checklist label{break-inside:avoid}.field select{border:0;padding:0;appearance:none}a{color:black}.modal-backdrop{display:none}}
 .region-result-head{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:var(--wine-soft);border-radius:10px;margin:24px 0}.region-candidates{display:grid;gap:22px}.region-candidate{padding:24px;border:1px solid var(--line);border-radius:12px}.region-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}.region-card-head h3{margin:0 0 5px}.region-card-head p{font-size:13px;color:var(--muted);margin-bottom:12px}.region-candidate h4{font:600 13px/1.8 Poppins,Arial,sans-serif;color:var(--wine);margin:20px 0 9px}.region-candidate ul{margin:8px 0 18px;padding-left:20px;font-size:13px;line-height:1.8}.region-candidate li{margin-bottom:8px}.region-tags{display:flex;flex-wrap:wrap;gap:8px}.region-tags span{font-size:11px;padding:4px 10px;border-radius:20px;background:#e7efe5;color:#42603a}.amenity-counts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 20px;margin:18px 0;background:var(--paper);padding:15px;border-radius:8px}.amenity-counts>div{display:flex;justify-content:space-between;font-size:12px;gap:10px}.amenity-counts dd{margin:0;font-weight:800}.chosen-area{display:flex;align-items:center;gap:15px;border:1px solid var(--line);padding:14px 16px;border-radius:8px;margin:10px 0}.chosen-area>div{flex:1}.chosen-area strong,.chosen-area small{display:block}.chosen-area small{font-size:11px}.chosen-areas h3{margin-top:30px}
 @media(max-width:480px){.region-candidate{padding:18px}.amenity-counts{grid-template-columns:1fr}.chosen-area{flex-wrap:wrap}.chosen-area>div{flex-basis:100%}}
+/* Smalle schermen: leesbaarheid en tikvlakken (alleen opmaak) */
+@media(max-width:780px){
+.workspace{grid-template-columns:minmax(0,1fr)}.panel{min-width:0}
+small,.field small,.budget span,.budget small,.card p,.card dl div,.place-card p,.resource-cards p,.notice,.region-candidate li,.region-candidate p,.region-result-head small,.checkline,.checklist label,.portal small,.purchase-timeline small,.details,.message,table,td{font-size:14px}
+h3 small,.region-candidate h3 small{font-size:13px}
+.source,footer,footer p{font-size:13px}
+.eyebrow,.route-line,.steps span,.status,.version,.region-tags span,.checklist small,.brand span{font-size:12px}
+.brand span{letter-spacing:1px}
+.steps button,.step-number,.button,.plain,.textlink,.field>span,.checks strong,.region-candidate h4,th,.textlink span{font-size:13px}
+.button,.plain,.textlink,.field>span{font-size:14px}
+.card dt,.card dd{font-size:14px}
+.plain{min-height:40px;padding:10px 0;display:inline-flex;align-items:center}
+.remove{min-width:40px;min-height:40px}
+summary{padding:6px 0;min-height:40px;box-sizing:border-box}
+.saved-places>div{align-items:center}
+}
