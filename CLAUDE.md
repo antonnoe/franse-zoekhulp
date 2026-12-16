@@ -19,7 +19,7 @@ Franse Zoekhulp, "Mijn woonplan Frankrijk", voor Infofrankrijk: een woonroute in
 
 ## Live adres
 
-https://franse-zoekhulp.vercel.app/ (Vercel, project van antonnoe/franse-zoekhulp). De tool staat voorlopig op noindex (`robots` in `app/layout.tsx`).
+De ingang voor gebruikers is Infofrankrijk.com, zoals bij de andere tools: ingebed op een pagina daar. Die pagina bestaat nog niet (gemeten 16-12-2026, 285 berichten en 20 pagina's). https://franse-zoekhulp.vercel.app/ is alleen het technische adres voor bouwen en controleren: nooit aan gebruikers geven en er nooit naar linken. De tool staat voorlopig op noindex (`robots` in `app/layout.tsx`).
 
 ## Opbouw
 
