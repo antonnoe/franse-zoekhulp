@@ -17,7 +17,7 @@ Next.js App Router + TypeScript, voorbereid op Supabase, voor Infofrankrijk. V1.
 
 ## Nog niet actief
 
-FINESS, DVF-aggregaties, klimaatdata en Géorisques API worden nog niet automatisch ingelezen. BPE-tellingen en periurbane classificatie zijn aangesloten voor de eerste regioverkenning. Zorgtoegang, winteropening, internet op adres en andere ontbrekende criteria worden niet als bewezen match meegeteld. Zie docs/regioverkenning.md, docs/beoordelingsmatrix.md en docs/koppelingen.md. NL/BE-reistijden, alle-portal geografische mappings, abonnementstoegang en AI zijn niet aangesloten. De exacte IF-checklistlink moet nog worden ingesteld.
+FINESS, DVF-aggregaties en de Géorisques API worden nog niet automatisch ingelezen. BPE-tellingen en periurbane classificatie zijn aangesloten voor de eerste regioverkenning, net als klimaatcijfers per gemeente (Climadiag Commune). Zorgtoegang, winteropening, internet op adres en andere ontbrekende criteria worden niet als bewezen match meegeteld. Zie docs/regioverkenning.md, docs/beoordelingsmatrix.md en docs/koppelingen.md. NL/BE-reistijden, alle-portal geografische mappings, abonnementstoegang en AI zijn niet aangesloten. De exacte IF-checklistlink moet nog worden ingesteld.
 
 ## Op Vercel zetten — klikken, geen code plakken
 

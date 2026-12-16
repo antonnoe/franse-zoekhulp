@@ -1,9 +1,10 @@
 import type { Place } from "./model";
 import { distanceKm } from "./geography";
+import { climateFor, climateScore, HOT_DAYS_LIMIT, WARM_NIGHTS_NOTE, type ClimateData } from "./climate";
 import { placeCharacter, type HardFilter, type RegionCandidate, type RegionIntake } from "./region-contract";
 
 export type Amenities = NonNullable<RegionCandidate["amenities"]>;
-export type RegionFacts = { entries: Record<string, (number | null)[]>; periurban: Record<string, boolean> };
+export type RegionFacts = { entries: Record<string, (number | null)[]>; periurban: Record<string, boolean>; climate?: ClimateData };
 const columns = ["food", "bakery", "pharmacy", "gp", "shortStay", "emergency"] as const;
 export function amenitiesFor(code: string, facts: RegionFacts): Amenities | null {
   const row = facts.entries[code];
@@ -98,7 +99,12 @@ export function assessRegion(p: Place, wishes: RegionIntake, facts: RegionFacts,
   }
   if (wishes.fibrePriority !== "niet-nodig") unknowns.push(`${wishes.fibrePriority === "eis" ? "Harde eis nog onbekend" : "Adrescontrole nodig"}: glasvezel bij de concrete woning.`);
   if (wishes.winterLife) unknowns.push("Winterlevendigheid: geregistreerde voorzieningen bewijzen geen openingstijden, activiteit of sociaal contact in de winter.");
-  if (wishes.climate !== "geen") unknowns.push("Hittevoorkeur: klimaatindicatoren en gekozen toekomsthorizon zijn nog niet getoetst.");
+  const climate = climateFor(p.code, facts.climate), hot2050 = climate?.hotDays[2] ?? null, nights2050 = climate?.warmNights[2] ?? null;
+  const warmNights = nights2050 !== null && nights2050 >= WARM_NIGHTS_NOTE;
+  if (hot2050 === null) { if (wishes.climate !== "geen") unknowns.push("Hittevoorkeur: voor deze gemeente zijn geen klimaatcijfers beschikbaar."); }
+  else if (wishes.climate === "weinig" && hot2050 > HOT_DAYS_LIMIT) warnings.push(`Naar verwachting ${hot2050} zeer hete dagen per jaar in 2050, meer dan onze grens van ${HOT_DAYS_LIMIT}. Deze plaats staat daardoor lager.`);
+  if (warmNights && wishes.climate !== "geen") warnings.push(`Naar verwachting ${nights2050} warme nachten per jaar in 2050. Het aantal zeer hete dagen zegt hier dus niet alles over de hitte.`);
+  if (hot2050 !== null && wishes.climate !== "geen") unknowns.push("Hitte in en om het huis: ligging, isolatie en schaduw bepalen mee hoe warm een woning wordt. De cijfers gelden voor de hele gemeente.");
   unknowns.push(`Bereikbaarheid vanaf NL/BE: de gewenste ${wishes.maxTravelHours} uur is nog niet getoetst voor je vervoerswijze.`);
   unknowns.push("Overstroming, bosbrand en kleikrimp: controle op de concrete locatie of het perceel is nog nodig.");
   unknowns.push("Regionale betaalbaarheid is niet vastgesteld. Het woningbudget gaat wel mee naar de Zoekhulp.");
@@ -107,13 +113,14 @@ export function assessRegion(p: Place, wishes: RegionIntake, facts: RegionFacts,
   const hubBonus = hub ? 10 + Math.max(0, 10 - hub.distanceKm / Math.max(1, wishes.radiusKm) * 10) : 0;
   const hospitalBonus = hospital ? 10 * (1 - hospital.distanceKm / Math.max(1, hospitalRangeKm(wishes.hospitalMinutes))) : 0;
   const richness = amenities ? amenityTypes(amenities) * 3 + (amenities.gp > 0 ? 3 : 0) + Math.min(amenities.food, 3) * .5 : 0;
-  const score = matches.length ? matches.length * 100 + hubBonus + hospitalBonus + richness : 0;
+  const score = matches.length ? matches.length * 100 + hubBonus + hospitalBonus + richness + climateScore(climate, wishes.climate) : 0;
   const parts = [matches.join(" + ")];
   if (hub) parts.push(`kern met boodschappen, bakker en apotheek ${hub.place.code === p.code ? "in de gemeente zelf" : `op ${km1(hub.distanceKm)} km`}`);
   if (hospital) parts.push(`ziekenhuisvoorziening ${hospital.place.code === p.code ? "in de gemeente zelf" : `${hospital.place.name} op ${km1(hospital.distanceKm)} km hemelsbreed`}`);
   if (amenities && amenities.gp > 0) parts.push(`${amenities.gp} huisartspraktijk${amenities.gp === 1 ? "" : "en"}`);
+  if (wishes.climate === "weinig" && hot2050 !== null && hot2050 <= HOT_DAYS_LIMIT && !warmNights) parts.push(`weinig zeer hete dagen (${hot2050} per jaar in 2050)`);
   const headline = matches.length ? `Past bij je keuze: ${parts.join("; ")}.` : "";
-  return { place: { ...p, periurban: periurban ?? null }, radiusKm: wishes.radiusKm, reasons, warnings, unknowns, matches, score, amenities, hub, hospital, headline };
+  return { place: { ...p, periurban: periurban ?? null }, radiusKm: wishes.radiusKm, reasons, warnings, unknowns, matches, score, amenities, hub, hospital, headline, climate };
 }
 export function hardFilters(wishes: RegionIntake, excludedByHospital: number): HardFilter[] {
   const filters: HardFilter[] = [];

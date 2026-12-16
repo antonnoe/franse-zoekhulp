@@ -15,6 +15,8 @@ export function regionIntake(w: Wishes): RegionIntake {
     travelMode: w.travelMode, maxTravelHours: w.maxTravelHours };
 }
 export function regionProfileKey(w: RegionIntake) { return JSON.stringify({ ...w, settlement: [...w.settlement].sort() }); }
+const climateRow = z.tuple([z.number().nullable(), z.number().nullable(), z.number().nullable()]);
+export const climateSchema = z.object({ hotDays: climateRow, warmNights: climateRow, frostDays: climateRow });
 export const candidateSchema = z.object({
   place: placeSchema, radiusKm: z.number().min(0).max(100),
   reasons: z.array(z.string()), warnings: z.array(z.string()), unknowns: z.array(z.string()),
@@ -22,7 +24,7 @@ export const candidateSchema = z.object({
   amenities: z.object({ food: z.number(), bakery: z.number(), pharmacy: z.number(), gp: z.number(), shortStay: z.number(), emergency: z.number() }).nullable(),
   hub: z.object({ place: placeSchema, distanceKm: z.number(), typesPresent: z.number() }).nullable(),
   hospital: z.object({ place: placeSchema, distanceKm: z.number() }).nullable().optional(),
-  headline: z.string().optional()
+  headline: z.string().optional(), climate: climateSchema.nullable().optional()
 });
 export type RegionCandidate = z.infer<typeof candidateSchema>;
 export const hardFilterSchema = z.object({ id: z.enum(["hospital", "fibre"]), label: z.string(), applied: z.boolean(), excluded: z.number(), text: z.string() });

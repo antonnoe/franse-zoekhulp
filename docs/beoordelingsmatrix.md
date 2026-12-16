@@ -11,7 +11,7 @@ V1 bevat geen AI, scraping of aankoopadvies. Wensen zijn aanpasbaar. Geen percen
 | Lokale reistijd | Autoroute tussen de gekozen gemeentecentra | IGN, documentatie 14-09-2026 | API aangesloten; zonder verkeersdrukte |
 | NL/BE bereikbaarheid | Reis vanaf exact vertrekpunt, gekozen vervoerswijze | Grensoverschrijdend route-/reissysteem | Voorkeur opgeslagen; integratie nog te kiezen |
 | Winterleven | Voorzieningen plus opening/activiteit buiten seizoen | INSEE BPE + verkenning ter plekke | BPE-tellingen geïmporteerd; winteropening blijft onbekend |
-| Hitte | Frequentie hete dagen/nachten, periode en toekomsthorizon | DRIAS/Météo-France | Voorkeur opgeslagen; klimaatimport nog niet aangesloten |
+| Hitte | Frequentie hete dagen/nachten, periode en toekomsthorizon | Météo-France, Climadiag Commune (Ecolab, 17-11-2026), bron vastgelegd in Peil | Aangesloten per gemeente: referentie, 2030 en 2050; telt mee in de volgorde, sluit niets uit. Projectie, bij de uitgever in beoordeling |
 | Internet | Exact adres en gewenste technologie, controle met datum | Bestaande IF-internettool / ARCEP | Uitgaande link en handmatige registratie; geen automatische resultaatuitwisseling |
 | Natuurlijke risico's | Afzonderlijke typen blootstelling op adres/perceel | Géorisques | Uitgaande link en handmatige controle; API v2 niet aangesloten |
 | Prijsniveau regio | Woningtype, verkochte woningen, periode, steekproef en beperkingen | DVF / DGFiP, 07-04-2026 | Uitgaande bronlink; automatische regioaggregatie nog niet aangesloten |

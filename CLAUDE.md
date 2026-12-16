@@ -19,15 +19,16 @@ Franse Zoekhulp, "Mijn woonplan Frankrijk", voor Infofrankrijk: een woonroute in
 
 ## Live adres
 
-Niet in de repo vastgelegd. De README beschrijft het deployen op Vercel (project antonnoe/franse-zoekhulp) zonder een adres te noemen. De tool staat voorlopig op noindex (`robots` in `app/layout.tsx`).
+https://franse-zoekhulp.vercel.app/ (Vercel, project van antonnoe/franse-zoekhulp). De tool staat voorlopig op noindex (`robots` in `app/layout.tsx`).
 
 ## Opbouw
 
 - `app/`: layout.tsx, page.tsx, globals.css; API-routes `app/api/nearby`, `places`, `regions`, `travel`
 - `components/`: region-explorer.tsx, woonplan.tsx
 - `lib/`: assessment, cloud (Supabase), geography, model, portals, public-data, region-contract, region-engine, resources
-- `data/`: density.json (INSEE-dichtheid) en region-data.json (BPE-voorzieningen), vernieuwd door scripts
-- `scripts/`: import-density.py en import-region-data.py (Python, openpyxl)
+- `data/`: density.json (INSEE-dichtheid) en region-data.json (BPE-voorzieningen) en climate-data.json (klimaat per gemeente), vernieuwd door scripts
+- `peil/waarden.json`: kopie uit Peil; bepaalt welke klimaatbestanden de bron zijn
+- `scripts/`: import-density.py en import-region-data.py (Python, openpyxl), import-climate.py (alleen standaard-Python)
 - `supabase/migrations/20261013_woonplannen.sql`: tabel woonplannen met RLS
 - `tests/`: api, regions en woonplan tests met fixtures
 - `docs/`: beoordelingsmatrix.md, koppelingen.md, regioverkenning.md
@@ -44,7 +45,7 @@ Next.js 16 (App Router, build met `next build --webpack`), React 19, TypeScript,
 
 ## Hoe het live gaat
 
-Import van de GitHub-repo in Vercel als Next.js, repository-root, Node 22.x, standaard buildinstellingen. Wijzigingen aan de variabelen alleen via Vercel, daarna redeploy. GitHub Actions: `ci.yml` (typecheck, tests en productiebuild bij push en pull request), `refresh-density.yml` en `refresh-regions.yml` (alleen handmatig, downloaden het officiële werkboek, controleren het schema en bewaren een snapshot in `data/`).
+Import van de GitHub-repo in Vercel als Next.js, repository-root, Node 22.x, standaard buildinstellingen. Wijzigingen aan de variabelen alleen via Vercel, daarna redeploy. GitHub Actions: `ci.yml` (typecheck, tests en productiebuild bij push en pull request), `refresh-density.yml` en `refresh-regions.yml` (alleen handmatig, downloaden het officiële werkboek, controleren het schema en bewaren een snapshot in `data/`). `refresh-climate.yml` draait elke maand en handmatig: bij een fout of een grote verschuiving blijft de bestaande kopie staan.
 
 ## Regels en besluiten
 
@@ -59,6 +60,7 @@ Bron: README.md en docs/.
 - Betaalde toegang pas bouwen na server-side verificatie via de IF-membershipplugin, een verborgen knop of lokaal premiumveld is geen beveiliging (docs/koppelingen.md).
 - De Supabase-login is geen IF-abonnementscontrole. V1 is voorlopig vrij toegankelijk.
 - Een eventuele latere AI-laag komt in een adapter zonder leveranciersafhankelijkheid, beoordeling blijft in vaste regels (docs/koppelingen.md).
-- Nog niet aangesloten: FINESS, DVF, klimaatdata, Géorisques, NL/BE-reistijden, abonnementstoegang en AI.
+- Klimaat (16-12-2026, akkoord Anton): altijd zichtbaar per plaats, als projectie en "in beoordeling" gelabeld. De hittevoorkeur telt mee in de volgorde, er valt nooit een plaats op af. De grens van 4 zeer hete dagen in 2050 is redactioneel (middelste waarde van alle gemeenten).
+- Nog niet aangesloten: FINESS, DVF, Géorisques, NL/BE-reistijden, abonnementstoegang en AI.
 
 Laatst nagelopen: 5 november 2026

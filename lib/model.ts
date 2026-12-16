@@ -27,7 +27,7 @@ export type Wishes = z.infer<typeof wishesSchema>;
 export const initialWishes: Wishes = {
   settlement: ["hybrid"], origin: "", travelMode: "flexibel", maxTravelHours: 9,
   hospitalMinutes: 20, hospitalPriority: "voorkeur", fibrePriority: "voorkeur", winterLife: true,
-  climate: "matig", riskTolerance: "onderzoeken", notes: "", propertyType: "Huis", budget: 350000,
+  climate: "geen", riskTolerance: "onderzoeken", notes: "", propertyType: "Huis", budget: 350000,
   purchaseReserve: 25000, renovationReserve: 25000, minArea: 120, minLand: 0,
   accessibility: false, renovation: "beperkt", radiusKm: 20
 };

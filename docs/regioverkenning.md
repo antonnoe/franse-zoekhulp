@@ -24,6 +24,12 @@ De afstand is hemelsbreed tussen gemeentecentra. Een kern telt pas mee als alle 
 - Glasvezel (harde eis): geen gegevens per gemeente, dus niet toetsbaar. Er valt niets op af; de tool meldt dat in beeld.
 - Bij een voorkeur (geen harde eis) vallen plaatsen niet af; ziekenhuisafstand telt dan alleen licht mee in de volgorde. De verkenner biedt startpunten voor onderzoek, geen ranglijst van de ideale gebieden.
 
+## Klimaat
+
+- Bron: Climadiag Commune (Météo-France), uitgegeven door Ecolab op data.gouv.fr en vastgelegd in Peil (`p.fr.markt.climadiag_commune`). Eigen kopie in `data/climate-data.json`; de tool roept de API niet live aan.
+- Getoond per gemeente: dagen van 35 °C of meer, nachten boven 20 °C en vorstdagen, voor de referentieperiode 1976-2005, 2030 en 2050. Het zijn projecties (mediaan), geen voorspelling.
+- Geen voorkeur (de standaard voor een nieuw plan): geen invloed. Hitte beperken: tot 10 punten voor koelere plaatsen. Weinig hete dagen: daarnaast 50 punten eraf boven 4 zeer hete dagen in 2050 (de middelste waarde van alle gemeenten, een redactionele grens). Er valt niets af. Vanaf 30 warme nachten volgt een aandachtspunt.
+
 ## Gegevens
 
 - INSEE BPE 2025: publicatie 09-07-2026, geografie 01-01-2026, 34.873 gemeenten met bevestigde tellingendekking.
@@ -45,6 +51,6 @@ SeLoger/PAP hebben portalspecifieke locatie-ID's. Daar worden geen INSEE-codes v
 
 ## Niet getoetst
 
-Ziekenhuisreistijd en actuele zorgtoegang, glasvezel op woningadres, winteropening, klimaat/hitte, reis vanaf NL/BE, perceelrisico's en regionale betaalbaarheid. Zij blijven zichtbaar als onbekend of nader onderzoek. Wijziging van een ziekenhuisgrens kan dus onderzoekstekst wijzigen zonder de ruimtelijke voorbeelden te veranderen. Pas met de juiste volgende databronnen worden deze wensen selectiecriteria.
+Ziekenhuisreistijd en actuele zorgtoegang, glasvezel op woningadres, winteropening, reis vanaf NL/BE, perceelrisico's en regionale betaalbaarheid. Zij blijven zichtbaar als onbekend of nader onderzoek. Wijziging van een ziekenhuisgrens kan dus onderzoekstekst wijzigen zonder de ruimtelijke voorbeelden te veranderen. Pas met de juiste volgende databronnen worden deze wensen selectiecriteria.
 
 V1 bevat geen AI. Het bestaande versie-1 dossierformaat krijgt een optioneel searchAreas-veld met standaard lege lijst, zodat eerdere exports blijven laden.

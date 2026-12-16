@@ -10,7 +10,7 @@
 | FINESS Activités | https://www.data.gouv.fr/datasets/finess-activites-1 | Dagelijks; geraadpleegd 13-10-2026 |
 | DVF | https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres | 07-04-2026 |
 | Géorisques-token | https://www.georisques.gouv.fr/inscription | Geraadpleegd 13-10-2026; v2-token vereist |
-| Klimaat | https://www.drias-climat.fr/accompagnement/section/401 | Geraadpleegd 13-10-2026 |
+| Klimaat | https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds | 17-11-2026; ook warme nachten en vorstdagen, zie peil/waarden.json |
 | Internet | https://internetverbinding.vercel.app/ | Bestaande app; adres en resultaat niet automatisch overgedragen |
 | Aankoopgids | https://infofrankrijk.com/gids-huis-kopen-frankrijk/ | Gevonden in IF-zoekresultaat 13-10-2026; directe pagina-opvraging niet bevestigd |
 | Klussen | https://infofrankrijk.com/klussen/ | Pagina geraadpleegd 13-10-2026 |

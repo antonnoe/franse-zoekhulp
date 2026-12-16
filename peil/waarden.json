@@ -1,0 +1,93 @@
+{
+  "toelichting": "Kopie uit Peil, het parameterregister van Communities Abroad. Niet met de hand wijzigen. scripts/import-climate.py leest hieruit welke bestanden de bron zijn.",
+  "peilVersie": "1.18.37",
+  "stand": "2026-12-16",
+  "parameters": [
+    {
+      "id": "p.fr.markt.climadiag_commune",
+      "naam": "Météo-France, klimaat per gemeente in 2030, 2050 en 2100",
+      "naam_fr": "Climadiag Commune",
+      "waarde": {
+        "dienst": "Climadiag Commune",
+        "producent": "Météo-France",
+        "adres": "https://meteofrance.com/climadiag-commune",
+        "horizonnen": [
+          2030,
+          2050,
+          2100
+        ],
+        "tracc_hexagone_corse_graden": {
+          "2030": 2,
+          "2050": 2.7,
+          "2100": 4
+        },
+        "vorm": "pdf-synthese per gemeente en horizon op de site; acht indicatoren als CSV per gemeente en per EPCI op data.gouv.fr",
+        "machinale_gegevens": {
+          "uitgever": "Ecolab, op data.gouv.fr",
+          "licentie": "Licence Ouverte 2.0",
+          "laatste_bijwerking": "2026-11-17",
+          "status_bij_uitgever": "en cours de revue",
+          "referentie": "1976-2005 in de Hexagone, in de bestanden gedateerd op 2005",
+          "api": "https://tabular-api.data.gouv.fr/api/resources/{bestand_gemeenten}/data/?geocode_commune__exact={insee}",
+          "api_status": "bèta, zonder sleutel, 100 aanvragen per seconde volgens de documentatie",
+          "indicatoren": [
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/temperature-moyenne-en-degc",
+              "bestand_gemeenten": "3f8a547f-6b94-4b06-a2d5-661c2e695b99",
+              "meet": "gemiddelde temperatuur per seizoen",
+              "dekking": "Hexagone en overzee"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-tres-chauds",
+              "bestand_gemeenten": "cb689d5a-2cb5-4bf7-9585-825f77534da8",
+              "meet": "zeer hete dagen per jaar",
+              "dekking": "Hexagone en overzee"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-annuel-de-nuits-chaudes",
+              "bestand_gemeenten": "9daed482-9da2-437d-be6a-13d79d1c1ebd",
+              "meet": "warme nachten per jaar",
+              "dekking": "Hexagone en overzee"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-annuel-de-jours-de-gel",
+              "bestand_gemeenten": "4ed5eeeb-e01c-4628-9d71-494225947304",
+              "meet": "vorstdagen per jaar",
+              "dekking": "alleen Hexagone"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-de-jours-avec-fortes-precipitations",
+              "bestand_gemeenten": "fb4d5a08-17ad-468e-9a04-801f060a2b02",
+              "meet": "dagen met zware regen per seizoen (overzee per jaar)",
+              "dekking": "Hexagone en overzee"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-maximal-de-jours-consecutifs-sans-precipitations",
+              "bestand_gemeenten": "45626aa0-21e1-4e0f-b49d-d5107e9dbf9e",
+              "meet": "langste reeks dagen zonder regen per seizoen",
+              "dekking": "Hexagone en overzee"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/nombre-de-jours-avec-sol-sec",
+              "bestand_gemeenten": "071fb71f-dcde-403b-8ccb-83f29c904168",
+              "meet": "dagen met droge bodem per seizoen",
+              "dekking": "alleen Hexagone"
+            },
+            {
+              "dataset": "https://www.data.gouv.fr/datasets/date-de-reprise-de-la-vegetation-en-jour-mois",
+              "bestand_gemeenten": "a0112dfa-c2e2-4340-a7ce-4d2b9ab4fd9c",
+              "meet": "start van het groeiseizoen, dag van het jaar",
+              "dekking": "alleen Hexagone"
+            }
+          ]
+        }
+      },
+      "waarde_weergave": "Météo-France, Climadiag Commune: indicatoren per gemeente voor 2030, 2050 en 2100 volgens de TRACC (Hexagone en Corsica +2,0, +2,7 en +4,0 °C); pdf per gemeente, en acht indicatoren als open data met API op data.gouv.fr (bij de uitgever nog in beoordeling)",
+      "eenheid": "indicatoren per gemeente",
+      "status": "vastgesteld",
+      "bron_url": "https://meteofrance.com/climadiag-commune",
+      "bron_kenmerk": "meteofrance.com, pagina Climadiag Commune, gelezen 5-12-2026; data.gouv.fr, acht datasets van Ecolab met bron Climadiag Commune (bijgewerkt 17-11-2026), gelezen 16-12-2026",
+      "verificatiedatum": "2026-12-16"
+    }
+  ]
+}
